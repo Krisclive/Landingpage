@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Development Services | KRISC</title>
+  <meta name="description" content="Affordable website design, e-commerce stores, and custom web applications for small businesses and schools in Nāgercoil." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --wd: #f43f5e; --wd-light: rgba(244,63,94,.12); --wd-border: rgba(244,63,94,.2); }
+
+    .page-hero { padding: 140px 0 80px; background: var(--bg); position: relative; overflow: hidden; text-align: center; }
+    .page-hero::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(244,63,94,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(244,63,94,.04) 1px, transparent 1px); background-size: 50px 50px; }
+    .page-hero-orb { position: absolute; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(244,63,94,.1) 0%, transparent 70%); top: -100px; left: 50%; transform: translateX(-50%); pointer-events: none; }
+    .page-hero-content { position: relative; z-index: 2; }
+    .page-hero-icon { width: 80px; height: 80px; background: var(--wd-light); border: 1px solid var(--wd-border); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; font-size: 2rem; color: var(--wd); margin: 0 auto 1.5rem; }
+    .page-hero h1 { color: var(--text); margin-bottom: 1rem; }
+    .page-hero p { color: var(--muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto 2rem; }
+    .breadcrumb { display: flex; align-items: center; gap: .5rem; justify-content: center; margin-bottom: 1.5rem; font-size: .85rem; color: var(--dim); }
+    .breadcrumb a { color: var(--primary); transition: var(--transition); }
+    .breadcrumb a:hover { color: var(--primary-dark); }
+    .breadcrumb i { font-size: .65rem; }
+
+    .detail-section { padding: 5rem 0; background: var(--bg); }
+    .detail-section.alt { background: var(--bg2); }
+
+    /* Packages */
+    .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+    .pkg-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; position: relative; transition: var(--transition); }
+    .pkg-card:hover { border-color: var(--border2); box-shadow: 0 12px 36px rgba(0,0,0,.45); transform: translateY(-4px); }
+    .pkg-popular { border-color: rgba(244,63,94,.3); box-shadow: 0 0 0 1px rgba(244,63,94,.1), 0 8px 24px rgba(244,63,94,.08); }
+    .pkg-badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--wd); color: #fff; padding: .22rem 1rem; border-radius: 50px; font-size: .72rem; font-weight: 700; font-family: 'Syne', sans-serif; white-space: nowrap; }
+    .pkg-icon { width: 50px; height: 50px; background: var(--wd-light); border: 1px solid var(--wd-border); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: var(--wd); margin-bottom: 1.25rem; }
+    .pkg-card h3 { color: var(--text); margin-bottom: .3rem; font-size: 1.1rem; }
+    .pkg-ideal { font-size: .8rem; color: var(--dim); margin-bottom: .75rem; }
+    .pkg-price { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--wd); margin-bottom: 1.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
+    .pkg-price span { font-size: .85rem; font-weight: 400; color: var(--dim); }
+    .pkg-features { display: flex; flex-direction: column; gap: .5rem; margin-bottom: 1.5rem; }
+    .pkg-features li { display: flex; align-items: center; gap: .45rem; font-size: .87rem; color: #94a3b8; }
+    .pkg-features li i { color: var(--secondary); font-size: .7rem; flex-shrink: 0; }
+
+    /* What we build */
+    .build-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 3rem; }
+    .build-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.75rem; transition: var(--transition); }
+    .build-card:hover { border-color: var(--wd-border); transform: translateY(-3px); }
+    .build-icon { width: 48px; height: 48px; background: var(--wd-light); border: 1px solid var(--wd-border); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--wd); margin-bottom: 1rem; }
+    .build-card h4 { color: var(--text); font-size: .95rem; margin-bottom: .4rem; }
+    .build-card p { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+
+    /* Tech stack */
+    .tech-grid { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; justify-content: center; }
+    .tech-pill { display: flex; align-items: center; gap: .5rem; background: var(--card); border: 1px solid var(--border); border-radius: 50px; padding: .5rem 1.1rem; font-size: .85rem; color: #94a3b8; font-weight: 500; transition: var(--transition); }
+    .tech-pill:hover { border-color: var(--wd-border); color: var(--wd); }
+    .tech-pill i { font-size: .9rem; color: var(--wd); }
+
+    /* Process steps */
+    .steps-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin-top: 3rem; position: relative; }
+    .steps-grid::before { content: ''; position: absolute; top: 26px; left: calc(10% + 26px); right: calc(10% + 26px); height: 2px; background: linear-gradient(90deg, rgba(244,63,94,.3), rgba(244,63,94,.1)); z-index: 0; }
+    .step-card { text-align: center; position: relative; z-index: 1; }
+    .step-num { width: 52px; height: 52px; border-radius: 50%; background: var(--wd-light); border: 2px solid var(--wd-border); display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--wd); margin: 0 auto 1rem; }
+    .step-card h4 { color: var(--text); font-size: .9rem; margin-bottom: .3rem; }
+    .step-card p { font-size: .8rem; color: var(--muted); }
+
+    /* Compare table */
+    .compare-wrap { margin-top: 3rem; overflow-x: auto; }
+    .compare-table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: var(--radius-lg); overflow: hidden; }
+    .compare-table th { background: var(--wd-light); color: var(--wd); font-family: 'Syne', sans-serif; font-size: .85rem; font-weight: 700; padding: 1rem 1.25rem; text-align: left; border-bottom: 1px solid var(--border); }
+    .compare-table th:first-child { color: var(--muted); font-weight: 500; }
+    .compare-table td { padding: .85rem 1.25rem; font-size: .88rem; border-bottom: 1px solid var(--border); color: #94a3b8; }
+    .compare-table td:first-child { color: var(--text); font-weight: 500; }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table tr:hover td { background: rgba(244,63,94,.02); }
+    .check-yes { color: #10b981; font-size: 1rem; }
+    .check-no { color: #475569; font-size: .85rem; }
+
+    /* Promise */
+    .promise-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 3rem; }
+    .promise-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.75rem; text-align: center; transition: var(--transition); }
+    .promise-card:hover { border-color: var(--wd-border); transform: translateY(-3px); }
+    .promise-icon { width: 52px; height: 52px; background: var(--wd-light); border: 1px solid var(--wd-border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--wd); margin: 0 auto 1rem; }
+    .promise-card h4 { color: var(--text); margin-bottom: .5rem; font-size: .95rem; }
+    .promise-card p { font-size: .85rem; color: var(--muted); }
+
+    /* CTA */
+    .cta-strip { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 4rem 0; text-align: center; }
+    .cta-strip h2 { color: var(--text); margin-bottom: .75rem; }
+    .cta-strip p { color: var(--muted); margin-bottom: 2rem; }
+    .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-wd { background: var(--wd); border-color: var(--wd); color: #fff; }
+    .btn-wd:hover { background: #e11d48; border-color: #e11d48; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(244,63,94,.35); }
+    .btn-wd-outline { background: transparent; color: var(--wd); border: 2px solid rgba(244,63,94,.4); }
+    .btn-wd-outline:hover { background: var(--wd-light); border-color: var(--wd); }
+
+    @media(max-width: 1024px) { .steps-grid { grid-template-columns: repeat(3, 1fr); } .steps-grid::before { display: none; } }
+    @media(max-width: 768px) { .pkg-grid, .build-grid, .promise-grid, .steps-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="logo.jpeg" alt="KRISC Creative" style="height:52px;width:52px;object-fit:cover;border-radius:50%;">
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="index.html#services" class="nav-link">Services</a></li>
+        <li><a href="index.html#pricing" class="nav-link">Pricing</a></li>
+        <li><a href="index.html#about" class="nav-link">About</a></li>
+        <li><a href="index.html#faq" class="nav-link">FAQ</a></li>
+        <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <a href="index.html#contact" class="nav-cta">Get a Free Quote</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="page-hero-orb"></div>
+    <div class="container page-hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span>Web Development</span>
+      </div>
+      <div class="page-hero-icon"><i class="fa-solid fa-code"></i></div>
+      <h1>Web Development Services</h1>
+      <p>Professional websites, e-commerce stores, and custom web apps — designed to grow your business online, built at a price that fits your budget.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <a href="index.html#contact" class="btn btn-wd">Get a Free Quote <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#packages" class="btn btn-wd-outline">View Packages</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section class="detail-section" id="packages">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Packages</span>
+        <h2 class="section-title">Choose Your Web Package</h2>
+        <p class="section-subtitle">Every project includes a free consultation, mobile-responsive design, and post-launch support.</p>
+      </div>
+      <div class="pkg-grid">
+
+        <div class="pkg-card">
+          <div class="pkg-icon"><i class="fa-solid fa-store"></i></div>
+          <h3>Business Website</h3>
+          <p class="pkg-ideal">Ideal for: Local businesses & professionals</p>
+          <div class="pkg-price">₹8,000 <span>one-time</span></div>
+          <ul class="pkg-features">
+            <li><i class="fa-solid fa-check"></i> Up to 5 pages (Home, About, Services, Gallery, Contact)</li>
+            <li><i class="fa-solid fa-check"></i> Mobile responsive design</li>
+            <li><i class="fa-solid fa-check"></i> Contact form & Google Maps integration</li>
+            <li><i class="fa-solid fa-check"></i> Basic SEO setup (meta tags, sitemap)</li>
+            <li><i class="fa-solid fa-check"></i> Social media links</li>
+            <li><i class="fa-solid fa-check"></i> Delivered in 5–7 business days</li>
+          </ul>
+          <a href="index.html#contact" class="btn btn-wd-outline btn-full">Get Started</a>
+        </div>
+
+        <div class="pkg-card pkg-popular">
+          <div class="pkg-badge">Most Popular</div>
+          <div class="pkg-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+          <h3>E-Commerce Store</h3>
+          <p class="pkg-ideal">Ideal for: Retailers & product sellers</p>
+          <div class="pkg-price">₹20,000 <span>one-time</span></div>
+          <ul class="pkg-features">
+            <li><i class="fa-solid fa-check"></i> Full online store with product listings</li>
+            <li><i class="fa-solid fa-check"></i> Payment gateway integration (Razorpay / UPI)</li>
+            <li><i class="fa-solid fa-check"></i> Product & inventory management panel</li>
+            <li><i class="fa-solid fa-check"></i> Order tracking & customer accounts</li>
+            <li><i class="fa-solid fa-check"></i> SSL certificate + hosting setup</li>
+            <li><i class="fa-solid fa-check"></i> Delivered in 2–3 weeks</li>
+          </ul>
+          <a href="index.html#contact" class="btn btn-wd btn-full">Get Started</a>
+        </div>
+
+        <div class="pkg-card">
+          <div class="pkg-icon"><i class="fa-solid fa-laptop-code"></i></div>
+          <h3>Custom Web App</h3>
+          <p class="pkg-ideal">Ideal for: Businesses with specific workflows</p>
+          <div class="pkg-price">Request <span>Quote</span></div>
+          <ul class="pkg-features">
+            <li><i class="fa-solid fa-check"></i> Custom features & business logic</li>
+            <li><i class="fa-solid fa-check"></i> Database design & backend integration</li>
+            <li><i class="fa-solid fa-check"></i> Admin dashboard & user role management</li>
+            <li><i class="fa-solid fa-check"></i> API integrations with third-party tools</li>
+            <li><i class="fa-solid fa-check"></i> Ongoing maintenance & support available</li>
+            <li><i class="fa-solid fa-check"></i> Timeline based on project scope</li>
+          </ul>
+          <a href="index.html#contact" class="btn btn-wd-outline btn-full">Discuss Project</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE BUILD -->
+  <section class="detail-section alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">What We Build</span>
+        <h2 class="section-title">Every Kind of Web Presence</h2>
+        <p class="section-subtitle">From a simple one-page site to a full-featured web platform — we build it right the first time.</p>
+      </div>
+      <div class="build-grid">
+
+        <div class="build-card">
+          <div class="build-icon"><i class="fa-solid fa-briefcase"></i></div>
+          <h4>Business & Portfolio Sites</h4>
+          <p>Clean, professional websites that showcase your services, build trust, and generate enquiries from local and online customers.</p>
+        </div>
+
+        <div class="build-card">
+          <div class="build-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+          <h4>E-Commerce Stores</h4>
+          <p>Sell your products online with a full shopping cart, UPI/card payments, and an easy-to-manage product catalogue.</p>
+        </div>
+
+        <div class="build-card">
+          <div class="build-icon"><i class="fa-solid fa-school"></i></div>
+          <h4>School & Institution Sites</h4>
+          <p>Websites for schools, coaching centres, and colleges — including admission forms, notices, gallery, and staff pages.</p>
+        </div>
+
+        <div class="build-card">
+          <div class="build-icon"><i class="fa-solid fa-calendar-check"></i></div>
+          <h4>Booking & Appointment Apps</h4>
+          <p>Let customers book services, appointments, or slots directly from your website — with automated confirmation and reminders.</p>
+        </div>
+
+        <div class="build-card">
+          <div class="build-icon"><i class="fa-solid fa-chart-line"></i></div>
+          <h4>Business Dashboards</h4>
+          <p>Custom admin panels and reporting dashboards that give you real-time visibility into sales, inventory, or operations.</p>
+        </div>
+
+        <div class="build-card">
+          <div class="build-icon"><i class="fa-solid fa-paint-roller"></i></div>
+          <h4>Redesign & Revamps</h4>
+          <p>Got an outdated website? We modernise it with a fresh design, faster loading, and better mobile compatibility.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH STACK -->
+  <section class="detail-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Technologies</span>
+        <h2 class="section-title">Built With Modern Tools</h2>
+        <p class="section-subtitle">We choose the right technology for each project — fast, secure, and easy for you to maintain.</p>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-pill"><i class="fa-brands fa-html5"></i> HTML5 & CSS3</div>
+        <div class="tech-pill"><i class="fa-brands fa-js"></i> JavaScript</div>
+        <div class="tech-pill"><i class="fa-brands fa-react"></i> React</div>
+        <div class="tech-pill"><i class="fa-brands fa-php"></i> PHP</div>
+        <div class="tech-pill"><i class="fa-solid fa-database"></i> MySQL</div>
+        <div class="tech-pill"><i class="fa-brands fa-wordpress"></i> WordPress</div>
+        <div class="tech-pill"><i class="fa-solid fa-store"></i> WooCommerce</div>
+        <div class="tech-pill"><i class="fa-solid fa-money-bill-wave"></i> Razorpay / UPI</div>
+        <div class="tech-pill"><i class="fa-brands fa-google"></i> Google Maps API</div>
+        <div class="tech-pill"><i class="fa-solid fa-shield-halved"></i> SSL / HTTPS</div>
+        <div class="tech-pill"><i class="fa-solid fa-magnifying-glass"></i> SEO Tools</div>
+        <div class="tech-pill"><i class="fa-solid fa-cloud"></i> Cloud Hosting</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="detail-section alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Process</span>
+        <h2 class="section-title">From Idea to Live Website</h2>
+        <p class="section-subtitle">A clear, structured process so you always know what's happening and when.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h4>Free Consultation</h4>
+          <p>We understand your goals, audience, and budget before writing a single line of code.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h4>Design & Approval</h4>
+          <p>We share a design preview for your feedback before we start building.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h4>Development</h4>
+          <p>We build your site with clean code — responsive, fast, and SEO-ready.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <h4>Review & Revisions</h4>
+          <p>You review the finished site and request any changes before it goes live.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">05</div>
+          <h4>Launch & Support</h4>
+          <p>We deploy your site, hand over access, and provide 30 days of free post-launch support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARISON TABLE -->
+  <section class="detail-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Plan Comparison</span>
+        <h2 class="section-title">Compare All Packages</h2>
+        <p class="section-subtitle">Find the right fit for your project size and requirements.</p>
+      </div>
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Business Website</th>
+              <th>E-Commerce Store</th>
+              <th>Custom Web App</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Number of Pages</td>
+              <td>Up to 5</td>
+              <td>Unlimited</td>
+              <td>Custom</td>
+            </tr>
+            <tr>
+              <td>Mobile Responsive</td>
+              <td><i class="fa-solid fa-check check-yes"></i></td>
+              <td><i class="fa-solid fa-check check-yes"></i></td>
+              <td><i class="fa-solid fa-check check-yes"></i></td>
+            </tr>
+            <tr>
+              <td>Contact Form</td>
+              <td><i class="fa-solid fa-check check-yes"></i></td>
+              <td><i class="fa-solid fa-check check-yes"></i></td>
+              <td><i class="fa-solid fa-check check-yes"></i></td>
+            </tr>
+            <tr>
+              <td>Online Store / Cart</td>
+              <td><i class="fa-solid fa-minus check-no"></i></td>
+              <td><i class="fa-solid fa-check check-yes"></i></td>
+              <td><i class="fa-solid fa-check check-yes"></i></td>
+            </tr>
+            <tr>
+              <td>Payment Gateway</td>
+              <td><i class="fa-solid fa-minus check-no"></i></td>
+              <td><i class="fa-solid fa-check check-yes"></i></td>
+              <td><i class="fa-solid fa-check check-yes"></i></td>
+            </tr>
+            <tr>
+              <td>Admin Dashboard</td>
+              <td><i class="fa-solid fa-minus check-no"></i></td>
+              <td>Basic</td>
+              <td>Full Custom</td>
+            </tr>
+            <tr>
+              <td>User Login / Roles</td>
+              <td><i class="fa-solid fa-minus check-no"></i></td>
+              <td>Customer accounts</td>
+              <td><i class="fa-solid fa-check check-yes"></i></td>
+            </tr>
+            <tr>
+              <td>SEO Setup</td>
+              <td>Basic</td>
+              <td>Standard</td>
+              <td>Custom</td>
+            </tr>
+            <tr>
+              <td>SSL Certificate</td>
+              <td><i class="fa-solid fa-check check-yes"></i></td>
+              <td><i class="fa-solid fa-check check-yes"></i></td>
+              <td><i class="fa-solid fa-check check-yes"></i></td>
+            </tr>
+            <tr>
+              <td>Post-Launch Support</td>
+              <td>30 days free</td>
+              <td>30 days free</td>
+              <td>Custom SLA</td>
+            </tr>
+            <tr>
+              <td>Delivery Time</td>
+              <td>5–7 days</td>
+              <td>2–3 weeks</td>
+              <td>Project-based</td>
+            </tr>
+            <tr>
+              <td>Starting Price</td>
+              <td>₹8,000</td>
+              <td>₹20,000</td>
+              <td>Custom Quote</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="detail-section alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Promise</span>
+        <h2 class="section-title">Why Build With KRISC?</h2>
+      </div>
+      <div class="promise-grid">
+        <div class="promise-card">
+          <div class="promise-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+          <h4>Mobile-First Design</h4>
+          <p>Every website we build is tested on phones first — because most of your customers are on mobile.</p>
+        </div>
+        <div class="promise-card">
+          <div class="promise-icon"><i class="fa-solid fa-gauge-high"></i></div>
+          <h4>Fast Loading</h4>
+          <p>We optimise images, code, and hosting so your site loads in under 3 seconds — crucial for SEO and conversions.</p>
+        </div>
+        <div class="promise-card">
+          <div class="promise-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+          <h4>SEO Ready</h4>
+          <p>We set up meta tags, sitemaps, and structured data so your site is easy for Google to find and index from day one.</p>
+        </div>
+        <div class="promise-card">
+          <div class="promise-icon"><i class="fa-solid fa-handshake"></i></div>
+          <h4>You Own Everything</h4>
+          <p>Full source code, domain, and hosting access — no lock-in. You're the owner, always.</p>
+        </div>
+        <div class="promise-card">
+          <div class="promise-icon"><i class="fa-solid fa-headset"></i></div>
+          <h4>30-Day Free Support</h4>
+          <p>After launch, we're available for fixes, tweaks, and questions — no extra charge for the first 30 days.</p>
+        </div>
+        <div class="promise-card">
+          <div class="promise-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+          <h4>Transparent Pricing</h4>
+          <p>No hidden charges. You get a clear quote upfront — and we stick to it. Pay in milestones, not all at once.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-strip">
+    <div class="container">
+      <h2>Ready to Go Online?</h2>
+      <p>Share your idea and we'll build a website that works as hard as you do — on time and on budget.</p>
+      <div class="cta-btns">
+        <a href="index.html#contact" class="btn btn-wd btn-large">Get a Free Quote <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="index.html" class="btn btn-wd-outline">Back to Home</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; 2026 KRISC. All Rights Reserved.</p>
+        <p><a href="privacy.html" style="color:var(--dim)">Privacy Policy</a> &nbsp;|&nbsp; <a href="terms.html" style="color:var(--dim)">Terms of Service</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop"><i class="fa-solid fa-arrow-up"></i></button>
+  <script src="script.js"></script>
+</body>
+</html>

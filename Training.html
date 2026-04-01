@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Training & Support | TechSolutions</title>
+  <meta name="description" content="Expert software training, on-site tech support, and remote assistance for businesses and schools." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    .page-hero{padding:140px 0 80px;background:var(--bg);position:relative;overflow:hidden;text-align:center}
+    .page-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(167,139,250,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,.04) 1px,transparent 1px);background-size:50px 50px}
+    .page-hero-orb{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(167,139,250,.1) 0%,transparent 70%);top:-100px;left:50%;transform:translateX(-50%);pointer-events:none}
+    .page-hero-content{position:relative;z-index:2}
+    .page-hero-icon{width:80px;height:80px;background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.2);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;font-size:2rem;color:#a78bfa;margin:0 auto 1.5rem}
+    .page-hero h1{color:var(--text);margin-bottom:1rem}
+    .page-hero p{color:var(--muted);font-size:1.1rem;max-width:600px;margin:0 auto 2rem}
+    .breadcrumb{display:flex;align-items:center;gap:.5rem;justify-content:center;margin-bottom:1.5rem;font-size:.85rem;color:var(--dim)}
+    .breadcrumb a{color:var(--primary);transition:var(--transition)}
+    .breadcrumb i{font-size:.65rem}
+ 
+    .detail-section{padding:5rem 0;background:var(--bg)}
+    .detail-section.alt{background:var(--bg2)}
+ 
+    .pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+    .pkg-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;position:relative;transition:var(--transition)}
+    .pkg-card:hover{border-color:var(--border2);box-shadow:0 12px 36px rgba(0,0,0,.45);transform:translateY(-4px)}
+    .pkg-popular{border-color:rgba(167,139,250,.3);box-shadow:0 0 0 1px rgba(167,139,250,.1),0 8px 24px rgba(167,139,250,.08)}
+    .pkg-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#a78bfa;color:#1a0533;padding:.22rem 1rem;border-radius:50px;font-size:.72rem;font-weight:700;font-family:'Syne',sans-serif;white-space:nowrap}
+    .pkg-icon{width:50px;height:50px;background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.2);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#a78bfa;margin-bottom:1.25rem}
+    .pkg-card h3{color:var(--text);margin-bottom:.3rem;font-size:1.1rem}
+    .pkg-ideal{font-size:.8rem;color:var(--dim);margin-bottom:.75rem}
+    .pkg-price{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:#a78bfa;margin-bottom:1.25rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border)}
+    .pkg-price span{font-size:.85rem;font-weight:400;color:var(--dim)}
+    .pkg-features{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.5rem}
+    .pkg-features li{display:flex;align-items:center;gap:.45rem;font-size:.87rem;color:#94a3b8}
+    .pkg-features li i{color:var(--secondary);font-size:.7rem;flex-shrink:0}
+ 
+    .how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:3rem;position:relative}
+    .how-step{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;text-align:center;transition:var(--transition)}
+    .how-step:hover{border-color:rgba(167,139,250,.25);transform:translateY(-3px)}
+    .step-num{width:40px;height:40px;background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;color:#a78bfa;font-size:.95rem;margin:0 auto .85rem}
+    .how-step h4{color:var(--text);margin-bottom:.4rem;font-size:.95rem}
+    .how-step p{font-size:.83rem;color:var(--muted)}
+ 
+    .topics-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;margin-top:3rem}
+    .topic-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;display:flex;gap:1rem;transition:var(--transition)}
+    .topic-card:hover{border-color:rgba(167,139,250,.2);transform:translateY(-3px)}
+    .topic-ico{width:44px;height:44px;min-width:44px;background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.2);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem;color:#a78bfa}
+    .topic-card h4{color:var(--text);margin-bottom:.3rem;font-size:.95rem}
+    .topic-card p{font-size:.83rem;color:var(--muted)}
+ 
+    .cta-strip{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:4rem 0;text-align:center}
+    .cta-strip h2{color:var(--text);margin-bottom:.75rem}
+    .cta-strip p{color:var(--muted);margin-bottom:2rem}
+    .cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+ 
+    @media(max-width:768px){.pkg-grid,.topics-grid{grid-template-columns:1fr}.how-grid{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+ 
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="logo.jpeg" alt="KRISC Creative" style="height:52px;width:52px;object-fit:cover;border-radius:50%;">
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="index.html#services" class="nav-link">Services</a></li>
+        <li><a href="index.html#pricing" class="nav-link">Pricing</a></li>
+        <li><a href="index.html#about" class="nav-link">About</a></li>
+        <li><a href="index.html#faq" class="nav-link">FAQ</a></li>
+        <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <a href="index.html#contact" class="nav-cta">Get a Free Quote</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+ 
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="page-hero-orb"></div>
+    <div class="container page-hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span>Training & Support</span>
+      </div>
+      <div class="page-hero-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+      <h1>Training & Digital Support</h1>
+      <p>We don't just sell technology — we teach you how to master it. On-site workshops, remote troubleshooting, and 24/7 maintenance.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <a href="index.html#contact" class="btn btn-primary">Book a Session <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#packages" class="btn btn-outline">View Packages</a>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- PACKAGES -->
+  <section class="detail-section" id="packages">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Service Packages</span>
+        <h2 class="section-title">Choose Your Support Plan</h2>
+        <p class="section-subtitle">Whether you need a one-time training session or year-round support, we have you covered.</p>
+      </div>
+      <div class="pkg-grid">
+        <div class="pkg-card">
+          <div class="pkg-icon"><i class="fa-solid fa-chalkboard"></i></div>
+          <h3>Software Masterclass</h3>
+          <p class="pkg-ideal">Groups up to 5 people</p>
+          <div class="pkg-price">₹1,000 <span>/ session</span></div>
+          <ul class="pkg-features">
+            <li><i class="fa-solid fa-check"></i> 3-hour intensive training</li>
+            <li><i class="fa-solid fa-check"></i> Office productivity & billing software</li>
+            <li><i class="fa-solid fa-check"></i> Hands-on practical exercises</li>
+            <li><i class="fa-solid fa-check"></i> Custom curriculum available</li>
+            <li><i class="fa-solid fa-check"></i> Training materials provided</li>
+            <li><i class="fa-solid fa-check"></i> Certificate of completion</li>
+          </ul>
+          <a href="index.html#contact" class="btn btn-outline btn-full">Book Session</a>
+        </div>
+        <div class="pkg-card">
+          <div class="pkg-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+          <h3>On-Site Tech Support</h3>
+          <p class="pkg-ideal">Hardware & OS issues</p>
+          <div class="pkg-price">₹500 <span>/ visit</span></div>
+          <ul class="pkg-features">
+            <li><i class="fa-solid fa-check"></i> Hardware repairs & diagnosis</li>
+            <li><i class="fa-solid fa-check"></i> OS re-installation & activation</li>
+            <li><i class="fa-solid fa-check"></i> Network & WiFi troubleshooting</li>
+            <li><i class="fa-solid fa-check"></i> Virus & malware removal</li>
+            <li><i class="fa-solid fa-check"></i> Driver updates & optimization</li>
+            <li><i class="fa-solid fa-check"></i> Same-day response available</li>
+          </ul>
+          <a href="index.html#contact" class="btn btn-outline btn-full">Book Visit</a>
+        </div>
+        <div class="pkg-card pkg-popular">
+          <div class="pkg-badge">Best for Growth</div>
+          <div class="pkg-icon"><i class="fa-solid fa-headset"></i></div>
+          <h3>Digital Assistant Package</h3>
+          <p class="pkg-ideal">Annual remote help desk</p>
+          <div class="pkg-price">₹2,000 <span>/ year</span></div>
+          <ul class="pkg-features">
+            <li><i class="fa-solid fa-check"></i> Unlimited remote help desk</li>
+            <li><i class="fa-solid fa-check"></i> Online service filings & registrations</li>
+            <li><i class="fa-solid fa-check"></i> IT query resolution</li>
+            <li><i class="fa-solid fa-check"></i> Software installation support</li>
+            <li><i class="fa-solid fa-check"></i> Priority 24hr response</li>
+            <li><i class="fa-solid fa-check"></i> Monthly system health check</li>
+          </ul>
+          <a href="index.html#contact" class="btn btn-primary btn-full">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- HOW IT WORKS -->
+  <section class="detail-section alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">How It Works</span>
+        <h2 class="section-title">Simple 4-Step Process</h2>
+      </div>
+      <div class="how-grid">
+        <div class="how-step"><div class="step-num">1</div><h4>Contact Us</h4><p>Tell us what you need — training, repair, or remote help.</p></div>
+        <div class="how-step"><div class="step-num">2</div><h4>We Assess</h4><p>We review your requirements and recommend the best solution.</p></div>
+        <div class="how-step"><div class="step-num">3</div><h4>We Deliver</h4><p>On-site visit or remote session — whichever works best for you.</p></div>
+        <div class="how-step"><div class="step-num">4</div><h4>Follow-Up</h4><p>We check in to make sure everything is running smoothly.</p></div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- TRAINING TOPICS -->
+  <section class="detail-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">What We Teach</span>
+        <h2 class="section-title">Training Topics We Cover</h2>
+        <p class="section-subtitle">We tailor every session to your team's skill level and specific software environment.</p>
+      </div>
+      <div class="topics-grid">
+        <div class="topic-card"><div class="topic-ico"><i class="fa-solid fa-file-excel"></i></div><div><h4>Office Productivity</h4><p>Microsoft Word, Excel, PowerPoint, and Google Workspace for business and academic use.</p></div></div>
+        <div class="topic-card"><div class="topic-ico"><i class="fa-solid fa-receipt"></i></div><div><h4>Billing Software Operation</h4><p>End-to-end training on our billing system — invoicing, inventory, reports, and backups.</p></div></div>
+        <div class="topic-card"><div class="topic-ico"><i class="fa-solid fa-camera"></i></div><div><h4>Surveillance App Usage</h4><p>How to monitor live feeds, review recordings, set motion alerts, and manage storage on mobile.</p></div></div>
+        <div class="topic-card"><div class="topic-ico"><i class="fa-solid fa-network-wired"></i></div><div><h4>Basic Networking</h4><p>WiFi setup, router configuration, sharing printers, and connecting devices on a local network.</p></div></div>
+        <div class="topic-card"><div class="topic-ico"><i class="fa-solid fa-shield-virus"></i></div><div><h4>Digital Security</h4><p>Password management, safe browsing habits, antivirus setup, and phishing awareness.</p></div></div>
+        <div class="topic-card"><div class="topic-ico"><i class="fa-brands fa-python"></i></div><div><h4>Coding Basics</h4><p>Introduction to programming for students — Python, HTML, and basic web development fundamentals.</p></div></div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- CTA -->
+  <div class="cta-strip">
+    <div class="container">
+      <h2>Ready to Upskill Your Team?</h2>
+      <p>Contact us to discuss a tailored training plan that fits your team's schedule and budget.</p>
+      <div class="cta-btns">
+        <a href="index.html#contact" class="btn btn-primary btn-large">Book a Session <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="index.html" class="btn btn-outline">Back to Home</a>
+      </div>
+    </div>
+  </div>
+ 
+  <footer class="footer">
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; 2026 KRISC. All Rights Reserved.</p>
+        <p><a href="privacy.html" style="color:var(--dim)">Privacy Policy</a> &nbsp;|&nbsp; <a href="terms.html" style="color:var(--dim)">Terms of Service</a></p>
+      </div>
+    </div>
+  </footer>
+ 
+  <button class="back-to-top" id="backToTop"><i class="fa-solid fa-arrow-up"></i></button>
+  <script src="script.js"></script>
+</body>
+</html>

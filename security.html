@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solar Surveillance | TechSolutions</title>
+  <meta name="description" content="Solar-powered 4G LTE surveillance cameras for off-grid locations — remote areas, farms, construction sites, and more." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    .page-hero{padding:140px 0 80px;background:var(--bg);position:relative;overflow:hidden;text-align:center}
+    .page-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(251,191,36,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(251,191,36,.04) 1px,transparent 1px);background-size:50px 50px}
+    .page-hero-orb{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(251,191,36,.1) 0%,transparent 70%);top:-100px;left:50%;transform:translateX(-50%);pointer-events:none}
+    .page-hero-content{position:relative;z-index:2}
+    .page-hero-icon{width:80px;height:80px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.25);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;font-size:2rem;color:#fbbf24;margin:0 auto 1.5rem}
+    .page-hero h1{color:var(--text);margin-bottom:1rem}
+    .page-hero p{color:var(--muted);font-size:1.1rem;max-width:600px;margin:0 auto 2rem}
+    .breadcrumb{display:flex;align-items:center;gap:.5rem;justify-content:center;margin-bottom:1.5rem;font-size:.85rem;color:var(--dim)}
+    .breadcrumb a{color:var(--primary);transition:var(--transition)}
+    .breadcrumb i{font-size:.65rem}
+ 
+    .detail-section{padding:5rem 0;background:var(--bg)}
+    .detail-section.alt{background:var(--bg2)}
+ 
+    .flagship-wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin-top:3rem}
+    .flagship-img{background:var(--card);border:1px solid rgba(251,191,36,.2);border-radius:var(--radius-lg);padding:3rem;text-align:center}
+    .flagship-img i{font-size:8rem;color:#fbbf24;display:block;margin-bottom:1.5rem}
+    .flagship-img .cam-badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.25);color:#fbbf24;padding:.3rem .85rem;border-radius:50px;font-size:.78rem;font-weight:600}
+    .flagship-details h2{color:var(--text);margin-bottom:1rem}
+    .flagship-details p{color:var(--muted);margin-bottom:1.5rem}
+    .flagship-price{font-family:'Syne',sans-serif;font-size:2.5rem;font-weight:800;color:#fbbf24;margin-bottom:.3rem}
+    .flagship-price span{font-size:.9rem;font-weight:400;color:var(--dim)}
+    .flagship-sub{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem}
+    .spec-pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
+    .spec-pill{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.2);color:#fbbf24;padding:.28rem .75rem;border-radius:50px;font-size:.75rem;font-weight:600}
+    .flagship-feats{display:flex;flex-direction:column;gap:.5rem;margin-bottom:2rem}
+    .flagship-feats li{display:flex;align-items:center;gap:.5rem;font-size:.9rem;color:#94a3b8}
+    .flagship-feats li i{color:var(--secondary);font-size:.72rem}
+ 
+    .addon-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;margin-top:3rem}
+    .addon-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;display:flex;gap:1rem;transition:var(--transition)}
+    .addon-card:hover{border-color:rgba(251,191,36,.2);transform:translateY(-3px)}
+    .addon-ico{width:48px;height:48px;min-width:48px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:#fbbf24}
+    .addon-card h4{color:var(--text);margin-bottom:.25rem;font-size:.95rem}
+    .addon-price{font-family:'Syne',sans-serif;font-weight:700;color:#fbbf24;font-size:1.1rem;margin-bottom:.35rem}
+    .addon-card p{font-size:.83rem;color:var(--muted)}
+ 
+    .use-cases{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3rem}
+    .use-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;text-align:center;transition:var(--transition)}
+    .use-card:hover{border-color:rgba(251,191,36,.2);transform:translateY(-3px)}
+    .use-card i{font-size:2rem;color:#fbbf24;margin-bottom:.75rem}
+    .use-card h4{color:var(--text);margin-bottom:.4rem;font-size:.95rem}
+    .use-card p{font-size:.83rem;color:var(--muted)}
+ 
+    .cta-strip{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:4rem 0;text-align:center}
+    .cta-strip h2{color:var(--text);margin-bottom:.75rem}
+    .cta-strip p{color:var(--muted);margin-bottom:2rem}
+    .cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+ 
+    @media(max-width:768px){.flagship-wrap,.addon-grid,.use-cases{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+ 
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="logo.jpeg" alt="KRISC Creative" style="height:52px;width:52px;object-fit:cover;border-radius:50%;">
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="index.html#services" class="nav-link">Services</a></li>
+        <li><a href="index.html#pricing" class="nav-link">Pricing</a></li>
+        <li><a href="index.html#about" class="nav-link">About</a></li>
+        <li><a href="index.html#faq" class="nav-link">FAQ</a></li>
+        <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <a href="index.html#contact" class="nav-cta">Get a Free Quote</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+ 
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="page-hero-orb"></div>
+    <div class="container page-hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span>Solar Surveillance</span>
+      </div>
+      <div class="page-hero-icon"><i class="fa-solid fa-camera"></i></div>
+      <h1>Solar-Powered Surveillance</h1>
+      <p>Constant vigilance, even in the most remote locations. No power lines. No internet required. Just plug in the sun.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <a href="index.html#contact" class="btn btn-primary">Order Now <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#flagship" class="btn btn-outline">See the Guardian</a>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- FLAGSHIP -->
+  <section class="detail-section" id="flagship">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Flagship Product</span>
+        <h2 class="section-title">The "Guardian" Unit</h2>
+      </div>
+      <div class="flagship-wrap">
+        <div class="flagship-img">
+          <i class="fa-solid fa-camera"></i>
+          <div class="cam-badge"><i class="fa-solid fa-star" style="font-size:.7rem"></i> Flagship Product</div>
+        </div>
+        <div class="flagship-details">
+          <h2>Off-Grid Security, Anywhere</h2>
+          <p>The Guardian is our fully autonomous solar-powered camera. It works where traditional power and internet cables simply cannot reach — farms, remote plots, construction sites, and warehouses.</p>
+          <div class="flagship-price">₹10,000 <span>/ unit</span></div>
+          <p class="flagship-sub">+ ₹1,000 for professional installation</p>
+          <div class="spec-pills">
+            <span class="spec-pill">4K HD Video</span>
+            <span class="spec-pill">4G LTE + WiFi</span>
+            <span class="spec-pill">IP66 Weatherproof</span>
+            <span class="spec-pill">3-Day Battery</span>
+            <span class="spec-pill">Solar Powered</span>
+            <span class="spec-pill">Live Alerts</span>
+          </div>
+          <ul class="flagship-feats">
+            <li><i class="fa-solid fa-check"></i> 4K High-Definition Video — crystal clear day & night</li>
+            <li><i class="fa-solid fa-check"></i> High-efficiency solar panel with 3-day backup battery</li>
+            <li><i class="fa-solid fa-check"></i> 4G LTE + WiFi dual connectivity with automatic failover</li>
+            <li><i class="fa-solid fa-check"></i> IP66 weatherproof — survives rain, dust, and extreme heat</li>
+            <li><i class="fa-solid fa-check"></i> Real-time motion alerts sent to your smartphone</li>
+            <li><i class="fa-solid fa-check"></i> View live stream from anywhere in the world</li>
+            <li><i class="fa-solid fa-check"></i> SD card + cloud storage recording options</li>
+            <li><i class="fa-solid fa-check"></i> Works completely off-grid — no electrician needed</li>
+          </ul>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap">
+            <a href="index.html#contact" class="btn btn-primary">Order Now <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="index.html#contact" class="btn btn-outline">Request a Demo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ADD-ONS -->
+  <section class="detail-section alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Add-On Services</span>
+        <h2 class="section-title">Complete Your Setup</h2>
+      </div>
+      <div class="addon-grid">
+        <div class="addon-card">
+          <div class="addon-ico"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+          <div>
+            <h4>Professional Installation</h4>
+            <div class="addon-price">₹1,000 <span style="font-size:.8rem;font-weight:400;color:var(--dim)">/ unit</span></div>
+            <p>Professional mounting, SIM card activation, angle optimization, and full mobile app setup walkthrough.</p>
+          </div>
+        </div>
+        <div class="addon-card">
+          <div class="addon-ico"><i class="fa-solid fa-rotate"></i></div>
+          <div>
+            <h4>Annual Maintenance Plan</h4>
+            <div class="addon-price">₹2,500 <span style="font-size:.8rem;font-weight:400;color:var(--dim)">/ year</span></div>
+            <p>Quarterly panel cleaning, battery health checks, firmware updates, and SD card replacement service.</p>
+          </div>
+        </div>
+        <div class="addon-card">
+          <div class="addon-ico"><i class="fa-solid fa-sim-card"></i></div>
+          <div>
+            <h4>Pre-Configured SIM</h4>
+            <div class="addon-price">₹500 <span style="font-size:.8rem;font-weight:400;color:var(--dim)">one-time</span></div>
+            <p>Camera arrives with a local data SIM already inserted, configured, and tested. Just mount and go.</p>
+          </div>
+        </div>
+        <div class="addon-card">
+          <div class="addon-ico"><i class="fa-solid fa-cloud"></i></div>
+          <div>
+            <h4>Cloud Storage Setup</h4>
+            <div class="addon-price">₹800 <span style="font-size:.8rem;font-weight:400;color:var(--dim)">one-time</span></div>
+            <p>We configure secure cloud recording so footage is backed up automatically — even if the SD card is stolen.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- USE CASES -->
+  <section class="detail-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Use Cases</span>
+        <h2 class="section-title">Perfect For These Locations</h2>
+      </div>
+      <div class="use-cases">
+        <div class="use-card"><i class="fa-solid fa-tractor"></i><h4>Farms & Agriculture</h4><p>Monitor crop fields, livestock, and storage areas with no power grid needed.</p></div>
+        <div class="use-card"><i class="fa-solid fa-helmet-safety"></i><h4>Construction Sites</h4><p>Secure equipment and materials at remote sites with live 24/7 monitoring.</p></div>
+        <div class="use-card"><i class="fa-solid fa-warehouse"></i><h4>Warehouses</h4><p>Watch over goods storage in areas with unreliable power or internet.</p></div>
+        <div class="use-card"><i class="fa-solid fa-house"></i><h4>Remote Properties</h4><p>Protect vacant land, holiday homes, or remote plots from anywhere.</p></div>
+        <div class="use-card"><i class="fa-solid fa-building"></i><h4>Commercial Premises</h4><p>Add an extra layer of security to shops, offices, and business perimeters.</p></div>
+        <div class="use-card"><i class="fa-solid fa-road"></i><h4>Entry Points & Gates</h4><p>Monitor driveways, gates, and access roads with motion-triggered alerts.</p></div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- CTA -->
+  <div class="cta-strip">
+    <div class="container">
+      <h2>See It Live Before You Buy</h2>
+      <p>We carry a demo unit. Come see the live 4K feed on your smartphone — no commitment needed.</p>
+      <div class="cta-btns">
+        <a href="index.html#contact" class="btn btn-primary btn-large">Request a Demo <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="index.html" class="btn btn-outline">Back to Home</a>
+      </div>
+    </div>
+  </div>
+ 
+  <footer class="footer">
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; 2026 KRISC. All Rights Reserved.</p>
+        <p><a href="privacy.html" style="color:var(--dim)">Privacy Policy</a> &nbsp;|&nbsp; <a href="terms.html" style="color:var(--dim)">Terms of Service</a></p>
+      </div>
+    </div>
+  </footer>
+ 
+  <button class="back-to-top" id="backToTop"><i class="fa-solid fa-arrow-up"></i></button>
+  <script src="script.js"></script>
+</body>
+</html>
